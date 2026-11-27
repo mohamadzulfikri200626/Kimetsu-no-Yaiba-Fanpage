@@ -1,28 +1,3 @@
-/* =========================================================
-   script.js - efek interaktif buat fan page Kimetsu no Yaiba
-   Cuma JavaScript biasa (vanilla), nggak pakai library atau framework.
-   File ini dipakai di semua halaman, jadi tiap fitur ngecek dulu
-   elemennya ada atau nggak sebelum jalan.
-
-   Daftar fitur:
-    1. Intro sinematik: letterbox, bara api, judul muncul huruf demi huruf,
-       tebasan pedang, lalu gerbang terbelah (sekali per sesi, cuma di halaman utama)
-    2. Progress bar scroll, header menyusut, menu aktif, tombol ke atas
-    3. Elemen muncul pelan-pelan pas di-scroll
-    4. Hero: tagline ngetik sendiri dan partikel bara api
-    5. Pilihan warna "pernapasan" (Api, Air, Petir, Bunga)
-    6. Card miring 3D pas kursor digerakin
-    7. Galeri: klik gambar buat buka lightbox
-    8. Musik: satu lagu aja yang jalan, plus equalizer
-    9. Efek tebasan pedang pas halaman diklik
-   10. Validasi form ulasan dan form login (password minimal 8 karakter,
-       tetap cuma tampilan)
-   11. Menu hamburger buat layar kecil (HP)
-   12. Transisi antar halaman (tirai menutup lalu membuka) dan animasi masuk
-       isi halaman login dan profil
-   ========================================================= */
-
-
 /* ---------- 0. Bahan dasar yang dipakai banyak fitur ---------- */
 
 // Kalau pengguna matiin animasi di perangkatnya, efek yang gerak-gerak kita lewati
