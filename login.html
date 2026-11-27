@@ -4,25 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Demon Slayer Corps</title>
+  <!-- External CSS: halaman ini memakai file CSS yang sama dengan halaman lain -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- Transisi halaman: skrip kecil ini jalan paling awal, sebelum halaman sempat tergambar.
+       Kalau halaman dibuka lewat klik menu atau tombol, layar langsung dibuat hitam biar nggak ada kedipan putih.
+       Setelah itu js/script.js yang membuka tirainya dengan animasi -->
+  <script>
+    try {
+      if (sessionStorage.getItem('transisiMasuk')) {
+        document.documentElement.classList.add('transisi-masuk');
+        // Jaga-jaga: kalau script.js gagal jalan, layar hitamnya dilepas sendiri setelah 3 detik
+        setTimeout(function () { document.documentElement.classList.remove('transisi-masuk'); }, 3000);
+      }
+    } catch (e) { /* sessionStorage diblokir browser: abaikan saja */ }
+  </script>
+  <!-- JavaScript: semua efek interaktif ada di js/script.js. defer = script jalan setelah HTML selesai dimuat -->
+  <script src="js/script.js" defer></script>
 </head>
+<!-- CSS: class halaman-login dipakai buat memusatkan panel login di tengah layar -->
 <body class="halaman-login">
 
   <main>
+    <!-- Semantic HTML: section dipakai buat membungkus panel login -->
     <section class="panel-login">
+      <!-- Teks: h1 buat judul utama dan p buat kalimat pembuka -->
       <h1>DEMON SLAYER CORPS</h1>
       <p>Only those who vow to protect humanity from the darkness may enter.</p>
 
+      <!-- Form: form login cuma tampilan, jadi nggak ada data yang dicek atau disimpan.
+           Kalau valid, pengunjung dibawa ke index.html (lihat validasi di js/script.js) -->
       <form action="index.html" method="get">
+        <!-- Form: label for nyambung ke input lewat id, jadi kalau label diklik kolomnya ikut aktif -->
         <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Demon Slayer name" autocomplete="off">
+        <!-- Form: required artinya wajib diisi, placeholder jadi teks contoh di dalam kolom -->
+        <input type="text" id="username" placeholder="Demon Slayer name" autocomplete="off" required>
 
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Password" autocomplete="off">
+        <!-- Form: type password bikin huruf yang diketik jadi titik-titik.
+             minlength 8 artinya password minimal 8 karakter (dicek juga lewat JavaScript) -->
+        <input type="password" id="password" placeholder="At least 8 characters" autocomplete="off" required minlength="8">
+        <small class="petunjuk">Password must be at least 8 characters.</small>
 
         <button class="tombol" type="submit">Login</button>
       </form>
 
+      <!-- Link: balik ke halaman utama, halamannya pindah dengan animasi tirai -->
       <a href="index.html">&larr; Back to the home page</a>
     </section>
   </main>

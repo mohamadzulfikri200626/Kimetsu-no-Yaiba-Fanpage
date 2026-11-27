@@ -4,14 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profile | Mohamad Zul Fikri</title>
+  <!-- External CSS: halaman ini memakai file CSS yang sama dengan halaman lain -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- Transisi halaman: skrip kecil ini jalan paling awal, sebelum halaman sempat tergambar.
+       Kalau halaman dibuka lewat klik menu atau tombol, layar langsung dibuat hitam biar nggak ada kedipan putih.
+       Setelah itu js/script.js yang membuka tirainya dengan animasi -->
+  <script>
+    try {
+      if (sessionStorage.getItem('transisiMasuk')) {
+        document.documentElement.classList.add('transisi-masuk');
+        // Jaga-jaga: kalau script.js gagal jalan, layar hitamnya dilepas sendiri setelah 3 detik
+        setTimeout(function () { document.documentElement.classList.remove('transisi-masuk'); }, 3000);
+      }
+    } catch (e) { /* sessionStorage diblokir browser: abaikan saja */ }
+  </script>
+  <!-- JavaScript: semua efek interaktif ada di js/script.js. defer = script jalan setelah HTML selesai dimuat -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
+  <!-- Semantic HTML: header dipakai buat kepala halaman yang isinya logo dan navigasi -->
   <header>
     <div class="header-isi">
       <a class="logo" href="index.html">KIMETSU NO YAIBA</a>
       <nav>
+        <!-- List: menu navigasi disusun pakai ul dan li -->
         <ul>
           <li><a href="index.html">Beranda</a></li>
           <li><a href="profile.html">Profil</a></li>
@@ -21,21 +38,27 @@
     </div>
   </header>
 
+  <!-- Semantic HTML: main dipakai buat isi utama halaman -->
   <main>
     <section>
+      <!-- Grid: container profil dibagi dua kolom, foto di kiri dan teks di kanan -->
       <div class="container profil">
 
+        <!-- Media: foto profil dengan alt sebagai teks pengganti kalau gambarnya gagal dimuat -->
         <div class="foto-profil"><img src="assets/images/foto-profil.jpeg" alt="Foto Profil Mohamad Zul Fikri"></div>
 
+        <!-- Semantic HTML: article dipakai buat bagian perkenalan diri -->
         <article>
+          <!-- Teks: h1 buat nama, p buat program studi dan deskripsi singkat -->
           <h1>Mohamad Zul Fikri</h1>
           <p class="prodi">D3 Sistem Informasi, UPN Veteran Jakarta</p>
           <p>
             Saya mahasiswa yang tertarik dengan pengembangan web. Saya juga penggemar anime, terutama Kimetsu no Yaiba anime favorit no 1 saya.
-            Fan page ini adalah mini project Front End Basic saya, dibuat dengan HTML dan CSS.
+            Fan page ini adalah mini project Front End Basic saya, dibuat dengan HTML, CSS, dan sedikit JavaScript.
           </p>
 
           <h2>Skill dan Minat</h2>
+          <!-- List: daftar skill ditulis pakai ul dan li, CSS yang mengubahnya jadi kotak-kotak kecil -->
           <ul class="daftar-skill">
             <li>HTML</li>
             <li>CSS</li>
@@ -45,11 +68,14 @@
 
           <h2>Kontak</h2>
           <ul>
+            <!-- Email link: mailto membuka aplikasi email saat diklik -->
             <li>Email: <a href="mailto:mohamadzulfikri200626@gmail.com"> mohamadzulfikri200626@gmail.com </a></li>
+            <!-- External link: link ke GitHub dan Instagram, alamatnya di luar website ini -->
             <li>GitHub:<a href="https://github.com/mohamadzulfikri200626"> https://github.com/mohamadzulfikri200626</a></li>
             <li>Instagram: <a href="https://www.instagram.com/zulzulxixixi?stkn=dDh2aGp5YjBlZDF5">@MZF1026</a></li>
           </ul>
 
+          <!-- Link: dua tombol buat pindah halaman, class tombol-garis bikin tombol kedua tampil beda (cuma garis tepi) -->
           <a class="tombol" href="index.html">Kembali ke Halaman Utama</a>
           <a class="tombol tombol-garis" href="login.html">Ke Halaman Login</a>
         </article>
@@ -58,6 +84,7 @@
     </section>
   </main>
 
+  <!-- Semantic HTML: footer dipakai buat bagian penutup halaman -->
   <footer>
     <div class="container">
       <p>&copy; 2026 Mohamad Zul Fikri. Fan project nonresmi.</p>
