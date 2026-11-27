@@ -1,5 +1,12 @@
 /* External CSS: file ini dipakai bareng semua halaman */
 
+/* Variabel CSS: warna merah dan warna teks tombol disimpan di sini biar bisa diganti.
+   JavaScript (js/script.js) mengubah --merah waktu pengunjung milih "pernapasan" (Api, Air, Petir, Bunga) */
+:root {
+  --merah: #d3202f;
+  --teks-tombol: #ffffff;
+}
+
 /* ===== DASAR (semua halaman) ===== */
 
 /* Box Model: reset margin dan padding lalu border-box biar ukuran gampang dihitung */
@@ -71,9 +78,9 @@ section {
 .tombol {
   display: inline-block;
   padding: 12px 28px;
-  border: 1px solid #d3202f;
-  background-color: #d3202f;
-  color: #ffffff;
+  border: 1px solid var(--merah);
+  background-color: var(--merah);
+  color: var(--teks-tombol);
   cursor: pointer;
 }
 
@@ -151,7 +158,7 @@ nav a::after {
   bottom: -4px;
   width: 0;
   height: 2px;
-  background-color: #d3202f;
+  background-color: var(--merah);
   transition: width 0.3s;
 }
 
@@ -235,7 +242,7 @@ nav a:hover::after {
   width: 8px;
   height: 28px;
   margin-right: 14px;
-  background-color: #d3202f;
+  background-color: var(--merah);
 }
 
 /* ===== ANIME FACTS ===== */
@@ -292,7 +299,7 @@ th {
 
 .kartu:hover {
   transform: translateY(-20px);
-  border-color: #d3202f;
+  border-color: var(--merah);
   transition: transform 1s;
 }
 
@@ -384,14 +391,14 @@ th {
 }
 
 .rekom:hover {
-  border-color: #d3202f;
+  border-color: var(--merah);
   transform: translateY(-8px);
   transition: transform 1s;
 }
 
 .rekom-utama {
   flex: 2;
-  border-color: #d3202f;
+  border-color: var(--merah);
 }
 
 .rekom img {
@@ -416,7 +423,7 @@ th {
   padding: 20px;
   background-color: #17171b;
   border: 1px solid #2e2e35;
-  border-left: 4px solid #d3202f;
+  border-left: 4px solid var(--merah);
 }
 
 .lagu .artis {
@@ -475,7 +482,7 @@ form .tombol {
 footer {
   padding: 40px 0;
   background-color: #000000;
-  border-top: 2px solid #d3202f;
+  border-top: 2px solid var(--merah);
 }
 
 .footer-isi {
@@ -507,7 +514,7 @@ footer li {
   justify-content: center;
   width: 240px;
   height: 240px;
-  border: 3px solid #d3202f;
+  border: 3px solid var(--merah);
   border-radius: 50%;
   background-color: #17171b;
   font-family: Georgia, serif;
@@ -574,7 +581,7 @@ footer li {
   left: 0;
   right: 0;
   height: 4px;
-  background-color: #d3202f;
+  background-color: var(--merah);
 }
 
 .panel-login h1 {
@@ -589,4 +596,1102 @@ footer li {
 .panel-login .tombol {
   width: 100%;
   margin-top: 24px;
+}
+
+
+/* =========================================================
+   ANIMASI DAN EFEK INTERAKTIF (bekerja bareng js/script.js)
+   Semua class di bawah ini dipasang lewat JavaScript, jadi kalau
+   JavaScript mati website tetap tampil normal.
+   ========================================================= */
+
+/* Klik menu scroll-nya halus. scroll-margin-top biar judul section nggak ketutup header sticky */
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+/* ----- Progress bar scroll (garis tipis di paling atas) ----- */
+#progres {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--merah), #2fd0c0);
+  z-index: 200;
+}
+
+/* ----- Header menyusut dan kasih bayangan pas halaman di-scroll ----- */
+header {
+  transition: box-shadow 0.3s;
+}
+
+.header-isi {
+  transition: padding 0.3s;
+}
+
+header.menyusut {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+header.menyusut .header-isi {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Menu yang section-nya lagi dibuka ditandai class aktif */
+nav a.aktif {
+  color: #eeeeee;
+}
+
+nav a.aktif::after {
+  width: 100%;
+}
+
+/* ----- Tombol: naik dikit pas di-hover ----- */
+.tombol {
+  transition: background-color 0.3s, color 0.3s, transform 0.15s;
+}
+
+.tombol:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.tombol:active {
+  color: #000000;
+  transform: translateY(0);
+}
+
+.tombol:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ----- Hero ----- */
+
+/* Kanvas partikel bara api, ditaruh di atas overlay tapi di bawah teks */
+.partikel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Kursor berkedip di ujung tagline pas lagi diketik. Pseudo-element after dipakai lagi di sini */
+.mengetik::after {
+  content: "|";
+  margin-left: 3px;
+  animation: kedip 0.8s steps(1) infinite;
+}
+
+/* Tombol di hero berdenyut pelan buat narik perhatian */
+#hero .tombol {
+  animation: denyut 2.5s ease-in-out infinite;
+}
+
+/* ----- Intro sinematik ----- */
+
+/* Wadah intro menutupi seluruh layar. Isinya berlapis dari bawah ke atas:
+   pintu hitam, bara api, isi (cahaya, kanji, judul), tebasan, bar letterbox, kilatan, petunjuk skip.
+   Semua animasi dihitung dari detik 0 saat intro dipasang oleh js/script.js */
+#pembuka {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 10000;
+  cursor: pointer;
+}
+
+#pembuka.hilang {
+  pointer-events: none;
+}
+
+/* Dua pintu hitam: menutupi layar di awal, lalu terbelah ke kiri dan kanan pas intro selesai.
+   Lebarnya sedikit lebih dari 50% biar nggak ada celah di tengah */
+.pembuka-pintu {
+  position: absolute;
+  top: 0;
+  width: 50.2%;
+  height: 100%;
+  background-color: #050203;
+  transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1) 0.3s;
+}
+
+/* Garis merah menyala di sisi dalam pintu baru muncul pas gerbang mulai terbuka */
+.pembuka-kiri {
+  left: 0;
+  border-right: 1px solid transparent;
+}
+
+.pembuka-kanan {
+  right: 0;
+  border-left: 1px solid transparent;
+}
+
+#pembuka.hilang .pembuka-kiri {
+  border-right-color: var(--merah);
+  box-shadow: 0 0 40px var(--merah);
+}
+
+#pembuka.hilang .pembuka-kanan {
+  border-left-color: var(--merah);
+  box-shadow: 0 0 40px var(--merah);
+}
+
+#pembuka.hilang .pembuka-kiri { transform: translateX(-110%); }
+#pembuka.hilang .pembuka-kanan { transform: translateX(110%); }
+
+/* Kanvas bara api (digambar oleh JavaScript) */
+.pembuka-kanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#pembuka.hilang .pembuka-kanvas {
+  opacity: 0;
+  transition: opacity 0.6s 0.8s;
+}
+
+/* Bar letterbox ala film: turun dari atas dan naik dari bawah, garis merah tipis di sisi dalamnya */
+.pembuka-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 11vh;
+  background-color: #000000;
+  z-index: 3;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1) 0.2s;
+}
+
+.pembuka-bar-atas {
+  top: 0;
+  border-bottom: 1px solid var(--merah);
+  animation: bar-atas-masuk 0.9s cubic-bezier(0.77, 0, 0.18, 1) backwards;
+}
+
+.pembuka-bar-bawah {
+  bottom: 0;
+  border-top: 1px solid var(--merah);
+  animation: bar-bawah-masuk 0.9s cubic-bezier(0.77, 0, 0.18, 1) backwards;
+}
+
+#pembuka.hilang .pembuka-bar-atas { transform: translateY(-105%); }
+#pembuka.hilang .pembuka-bar-bawah { transform: translateY(105%); }
+
+/* Isi tengah: pas intro menutup, isinya membesar menembus layar lalu menghilang.
+   Class pembuka-isi juga ikut bergetar sebentar pas tebasan pedang lewat */
+.pembuka-isi {
+  position: relative;
+  z-index: 2;
+  padding: 0 16px;
+  text-align: center;
+  animation: guncang 0.35s 2.15s;
+}
+
+#pembuka.hilang .pembuka-isi {
+  opacity: 0;
+  transform: scale(1.7);
+  transition: transform 0.9s ease-in, opacity 0.5s ease-in;
+}
+
+/* Cahaya merah berdenyut di belakang judul */
+.pembuka-cahaya {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(900px, 130vw);
+  height: min(900px, 130vw);
+  background: radial-gradient(circle, var(--merah) 0%, transparent 60%);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: cahaya-denyut 3s ease-in-out infinite;
+}
+
+/* Tulisan kanji besar yang samar di belakang judul */
+.pembuka-kanji {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--merah);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", serif;
+  font-size: clamp(4rem, 20vw, 14rem);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  opacity: 0;
+  animation: kanji-masuk 2s 0.3s ease-out forwards;
+}
+
+/* Judul: tiap huruf dibungkus span oleh JavaScript, lalu muncul bergantian lewat delay.
+   calc dan var(--i) menghitung delay dari urutan hurufnya */
+.pembuka-judul {
+  position: relative;
+  padding-left: 0.35em;
+  color: #eeeeee;
+  font-family: Georgia, serif;
+  font-size: clamp(1.1rem, 4.6vw, 3rem);
+  letter-spacing: 0.35em;
+  text-shadow: 0 0 18px var(--merah);
+  animation: sinar-judul 1.2s 2.1s ease-out;
+}
+
+.pembuka-judul .huruf {
+  display: inline-block;
+  opacity: 0;
+  animation: huruf-masuk 0.7s calc(0.9s + var(--i) * 45ms) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.pembuka-garis {
+  display: block;
+  width: 0;
+  height: 2px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, var(--merah), #2fd0c0, transparent);
+  animation: garis-buka 1.2s 1.2s ease-out forwards;
+}
+
+.pembuka-sub {
+  position: relative;
+  margin-top: 16px;
+  color: #a0a0a8;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: sub-masuk 1s 2.5s ease-out forwards;
+}
+
+/* Tebasan pedang yang membelah layar secara diagonal (muncul sekali di detik 2.1) */
+.pembuka-tebas {
+  position: absolute;
+  top: 46%;
+  left: -10%;
+  width: 120%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff 40%, var(--merah) 70%, transparent);
+  box-shadow: 0 0 25px 4px var(--merah);
+  transform-origin: left center;
+  transform: rotate(-9deg) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  animation: tebas-intro 0.6s 2.1s ease-out forwards;
+}
+
+/* Kilatan cahaya pas intro mulai menutup */
+.pembuka-kilat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ffffff 0%, var(--merah) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#pembuka.hilang .pembuka-kilat {
+  animation: kilat 0.8s ease-out;
+}
+
+/* Petunjuk skip, ditaruh di dalam bar letterbox bawah kayak subtitle film */
+.pembuka-lewati {
+  position: absolute;
+  bottom: 3.5vh;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  color: #6d6d75;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: pudar-masuk 0.8s 1.5s forwards;
+}
+
+#pembuka.hilang .pembuka-lewati {
+  opacity: 0;
+  animation: none;
+}
+
+/* ----- Transisi antar halaman ----- */
+
+/* Layar hitam sementara. Kelasnya dipasang skrip kecil di <head> kalau halaman dibuka lewat transisi,
+   jadi layar sudah hitam sebelum halaman sempat tergambar. Dilepas oleh js/script.js */
+html.transisi-masuk::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 20000;
+}
+
+/* Wadah tirai: 6 lembar berdiri berjajar. Nggak bisa diklik kecuali lagi menutup layar */
+#transisi {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 9000;
+  pointer-events: none;
+}
+
+#transisi.menutup,
+#transisi.tertutup {
+  pointer-events: auto;
+}
+
+/* Satu lembar tirai. Awalnya diciutkan (scaleY 0), delay-nya bertingkat dari --i biar jatuhnya berurutan */
+.tirai {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  background-color: #000000;
+  box-shadow: 1px 0 0 #000000;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1) calc(var(--i) * 60ms);
+}
+
+/* Garis merah menyala di ujung tirai yang bergerak */
+.tirai::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--merah);
+  box-shadow: 0 0 18px var(--merah);
+}
+
+/* Menutup (halaman lama): tirai turun dari atas sampai menutupi layar */
+#transisi.menutup .tirai {
+  transform: scaleY(1);
+}
+
+#transisi.menutup .tirai::after {
+  opacity: 0;
+  transition: opacity 0.2s calc(var(--i) * 60ms + 0.4s);
+}
+
+/* Tertutup (halaman baru baru dimuat): layar sudah tertutup, tanpa animasi */
+#transisi.tertutup .tirai {
+  transform: scaleY(1);
+  transition: none;
+}
+
+#transisi.tertutup .tirai::after {
+  opacity: 0;
+}
+
+/* Membuka (halaman baru): tirai menciut ke bawah, garis merahnya menyapu dari atas ke bawah */
+#transisi.membuka .tirai {
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+
+#transisi.membuka .tirai::after {
+  top: 0;
+  bottom: auto;
+}
+
+/* Tulisan nama halaman tujuan di tengah tirai */
+.transisi-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding-left: 0.5em;
+  color: #eeeeee;
+  font-family: Georgia, serif;
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  letter-spacing: 0.5em;
+  text-shadow: 0 0 20px var(--merah);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+#transisi.menutup .transisi-label {
+  opacity: 1;
+  transition: opacity 0.3s 0.45s;
+}
+
+#transisi.tertutup .transisi-label {
+  opacity: 1;
+}
+
+#transisi.membuka .transisi-label {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* ----- Animasi masuk isi halaman (login dan profil) ----- */
+
+/* backwards = elemen disembunyikan selama menunggu delay, tapi setelah selesai gaya aslinya
+   dikembalikan (jadi efek hover tombol dan skill tetap jalan). Delay-nya (--tunda) diatur JavaScript */
+.animasi-masuk {
+  animation: masuk-halaman 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--tunda, 0s) backwards;
+}
+
+.foto-profil img.animasi-masuk {
+  animation-name: masuk-foto;
+}
+
+/* Garis merah di atas panel login tumbuh dari kiri ke kanan */
+.panel-login::before {
+  transform-origin: left;
+  animation: bar-melebar 0.9s 0.1s ease-out backwards;
+}
+
+/* ----- Pilihan warna pernapasan (pojok kiri bawah) ----- */
+.napas {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid #2e2e35;
+  border-radius: 999px;
+}
+
+.napas-label {
+  margin-right: 4px;
+  color: #a0a0a8;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.napas button {
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.napas button:hover {
+  transform: scale(1.25);
+}
+
+.napas button:focus {
+  outline: 2px solid #2fd0c0;
+  outline-offset: 2px;
+}
+
+.napas button.aktif {
+  border-color: #ffffff;
+  transform: scale(1.2);
+}
+
+/* ----- Tombol kembali ke atas (pojok kanan bawah) ----- */
+.tombol-naik {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--merah);
+  border-radius: 50%;
+  background-color: #000000;
+  color: var(--merah);
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background-color 0.3s;
+}
+
+.tombol-naik.tampil {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.tombol-naik:hover {
+  background-color: var(--merah);
+  color: var(--teks-tombol);
+}
+
+/* ----- Card miring 3D: transisi dipercepat selama kursor bergerak di atas card ----- */
+.kartu,
+.rekom {
+  transition: transform 0.4s, border-color 0.4s;
+}
+
+.kartu.miring,
+.rekom.miring {
+  transition: transform 0.1s ease-out, border-color 0.4s;
+}
+
+/* ----- Lightbox galeri ----- */
+.galeri figure {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox.buka {
+  display: flex;
+  animation: pudar-masuk 0.3s;
+}
+
+/* Aturan img dasar lebarnya 100%, di sini dikembalikan ke ukuran asli yang dibatasi layar */
+.lightbox img {
+  width: auto;
+  max-width: 90vw;
+  max-height: 75vh;
+  border: 1px solid #2e2e35;
+}
+
+.lb-keterangan {
+  margin-top: 16px;
+  color: #cccccc;
+}
+
+.lb-tutup,
+.lb-nav {
+  position: absolute;
+  border: none;
+  background: none;
+  color: #eeeeee;
+  cursor: pointer;
+}
+
+.lb-tutup:hover,
+.lb-nav:hover {
+  color: var(--merah);
+}
+
+.lb-tutup {
+  top: 20px;
+  right: 28px;
+  font-size: 2.5rem;
+}
+
+.lb-nav {
+  top: 50%;
+  font-size: 4rem;
+  transform: translateY(-50%);
+}
+
+.lb-kiri {
+  left: 24px;
+}
+
+.lb-kanan {
+  right: 24px;
+}
+
+/* ----- Musik: equalizer dan penanda lagu yang lagi diputar ----- */
+.lagu {
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.lagu.memutar {
+  border-left-color: #2fd0c0;
+  box-shadow: 0 0 20px rgba(47, 208, 192, 0.2);
+}
+
+.equalizer {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.lagu.memutar .equalizer {
+  display: flex;
+}
+
+.equalizer span {
+  width: 4px;
+  height: 100%;
+  background-color: var(--merah);
+  transform-origin: bottom;
+  animation: naik-turun 0.8s ease-in-out infinite;
+}
+
+.equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer span:nth-child(3) { animation-delay: 0.4s; }
+.equalizer span:nth-child(4) { animation-delay: 0.1s; }
+
+.audio-hilang {
+  margin-top: 10px;
+  color: var(--merah);
+  font-size: 0.85rem;
+}
+
+/* ----- Efek tebasan pedang dan percikan pas klik ----- */
+.tebasan {
+  position: fixed;
+  z-index: 9999;
+  width: 160px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff, var(--merah), transparent);
+  box-shadow: 0 0 12px var(--merah);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: tebas 0.5s ease-out forwards;
+}
+
+.percik {
+  position: fixed;
+  z-index: 9999;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--merah);
+  box-shadow: 0 0 8px var(--merah);
+  pointer-events: none;
+  animation: percik 0.6s ease-out forwards;
+}
+
+/* ----- Form: pesan error, penghitung huruf, dan pesan sukses ----- */
+input.salah,
+textarea.salah {
+  border-color: var(--merah);
+  animation: getar 0.35s;
+}
+
+.pesan-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--merah);
+  font-size: 0.8rem;
+}
+
+.hitung {
+  margin-top: 4px;
+  color: #a0a0a8;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.pesan-sukses {
+  max-width: 600px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-left: 4px solid #2fd0c0;
+  background-color: #0b0b0d;
+  animation: pudar-masuk 0.5s;
+}
+
+/* ----- Halaman login ----- */
+.panel-login {
+  transition: box-shadow 0.5s;
+}
+
+/* Tulisan kecil di bawah kolom password: aturan minimal 8 karakter */
+.petunjuk {
+  display: block;
+  margin-top: 6px;
+  color: #a0a0a8;
+  font-size: 0.78rem;
+}
+
+.panel-login.getar {
+  animation: getar 0.4s;
+}
+
+.panel-login.terbuka {
+  box-shadow: 0 0 50px var(--merah);
+}
+
+.pesan-form {
+  min-height: 1.5em;
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+/* ----- Halaman profil: foto melayang pelan dan skill naik pas di-hover ----- */
+.foto-profil {
+  animation: melayang 4s ease-in-out infinite;
+  transition: box-shadow 0.3s;
+}
+
+.foto-profil:hover {
+  box-shadow: 0 0 30px var(--merah);
+}
+
+.daftar-skill li {
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.daftar-skill li:hover {
+  transform: translateY(-4px);
+  border-color: var(--merah);
+}
+
+/* ----- Keyframes: urutan gerakan animasi ----- */
+@keyframes kedip {
+  50% { opacity: 0; }
+}
+
+@keyframes denyut {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 18px var(--merah); }
+}
+
+@keyframes garis-buka {
+  to { width: min(420px, 70vw); }
+}
+
+/* Keyframes intro sinematik */
+@keyframes bar-atas-masuk {
+  from { transform: translateY(-100%); }
+}
+
+@keyframes bar-bawah-masuk {
+  from { transform: translateY(100%); }
+}
+
+@keyframes kanji-masuk {
+  from { opacity: 0; filter: blur(20px); transform: translate(-50%, -50%) scale(1.4); }
+  to { opacity: 0.14; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes huruf-masuk {
+  from { opacity: 0; filter: blur(12px); transform: translateY(30px) scale(1.5); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes sinar-judul {
+  0% { text-shadow: 0 0 0 transparent; }
+  20% { text-shadow: 0 0 30px #ffffff, 0 0 70px var(--merah); }
+  100% { text-shadow: 0 0 18px var(--merah); }
+}
+
+@keyframes sub-masuk {
+  from { opacity: 0; letter-spacing: 0.5em; }
+  to { opacity: 1; letter-spacing: 0.25em; }
+}
+
+@keyframes tebas-intro {
+  0% { transform: rotate(-9deg) scaleX(0); opacity: 1; }
+  55% { transform: rotate(-9deg) scaleX(1); opacity: 1; }
+  100% { transform: rotate(-9deg) scaleX(1); opacity: 0; }
+}
+
+@keyframes guncang {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, -2px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+@keyframes cahaya-denyut {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.9); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes kilat {
+  0% { opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* Keyframes animasi masuk halaman login dan profil */
+@keyframes masuk-halaman {
+  from { opacity: 0; transform: translateY(30px); }
+}
+
+@keyframes masuk-foto {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes bar-melebar {
+  from { transform: scaleX(0); }
+}
+
+@keyframes pudar-masuk {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes naik-turun {
+  0%, 100% { transform: scaleY(0.2); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes tebas {
+  0% { transform: rotate(var(--sudut)) scaleX(0); opacity: 1; }
+  50% { transform: rotate(var(--sudut)) scaleX(1); opacity: 1; }
+  100% { transform: rotate(var(--sudut)) scaleX(1); opacity: 0; }
+}
+
+@keyframes percik {
+  to { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+
+@keyframes getar {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@keyframes melayang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Kalau pengguna matiin animasi di perangkatnya, animasi yang berulang dimatikan */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .foto-profil,
+  #hero .tombol { animation: none; }
+}
+
+/* ----- Muncul pelan-pelan pas di-scroll (ditaruh paling bawah supaya menang dari aturan lain) ----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.muncul {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE: tampilan menyesuaikan layar tablet dan HP
+   Pakai media query. max-width: 992px artinya aturan di dalamnya
+   cuma berlaku kalau lebar layar 992px atau lebih kecil.
+   ========================================================= */
+
+/* Tombol hamburger: disembunyikan di desktop, dimunculkan di layar kecil */
+.menu-toggle {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid #2e2e35;
+  background: none;
+  color: #eeeeee;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  border-color: var(--merah);
+  color: var(--merah);
+}
+
+/* ----- Tablet (992px ke bawah) ----- */
+@media (max-width: 992px) {
+  section {
+    padding: 64px 0;
+  }
+
+  #hero h1 {
+    font-size: 3rem;
+  }
+
+  /* Grid: jumlah kolom dikurangi */
+  .grid-karakter,
+  .galeri {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dua-kolom,
+  .daftar-lagu {
+    grid-template-columns: 1fr;
+  }
+
+  /* Flexbox: card rekomendasi ditumpuk ke bawah */
+  .daftar-rekom {
+    flex-direction: column;
+  }
+
+  .rekom,
+  .rekom-utama {
+    flex: none;
+  }
+
+  .profil {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .foto-profil {
+    margin: 0 auto;
+  }
+
+  .footer-isi {
+    flex-direction: column;
+  }
+}
+
+/* ----- HP (768px ke bawah): menu jadi hamburger ----- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-isi {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Menu jadi daftar ke bawah yang muncul di bawah header (position absolute) */
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background-color: #000000;
+    border-bottom: 1px solid #2e2e35;
+  }
+
+  nav ul.buka {
+    display: flex;
+  }
+
+  nav li a {
+    display: block;
+    padding: 14px 24px;
+    border-top: 1px solid #2e2e35;
+  }
+
+  nav a::after {
+    left: 24px;
+    bottom: 8px;
+  }
+
+  nav a:hover::after,
+  nav a.aktif::after {
+    width: 40px;
+  }
+
+  #hero {
+    min-height: 70vh;
+  }
+
+  #hero h1 {
+    font-size: 2.4rem;
+    letter-spacing: 2px;
+  }
+
+  #hero .tagline {
+    font-size: 1.1rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+  }
+
+  .napas-label {
+    display: none;
+  }
+}
+
+/* ----- HP kecil (480px ke bawah) ----- */
+@media (max-width: 480px) {
+  #hero h1 {
+    font-size: 2rem;
+  }
+
+  .grid-karakter {
+    grid-template-columns: 1fr;
+  }
+
+  .galeri img {
+    height: 150px;
+  }
+
+  .tombol-garis {
+    margin-left: 0;
+  }
+
+  .panel-login {
+    padding: 32px 22px 24px;
+  }
+
+  .pembuka-sub {
+    font-size: 0.65rem;
+  }
+
+  .lb-nav {
+    font-size: 2.5rem;
+  }
+
+  .lb-kiri {
+    left: 8px;
+  }
+
+  .lb-kanan {
+    right: 8px;
+  }
+
+  .lightbox {
+    padding: 20px;
+  }
 }
