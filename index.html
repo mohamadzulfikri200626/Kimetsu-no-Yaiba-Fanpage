@@ -6,6 +6,20 @@
   <title>Kimetsu no Yaiba | Fan Page</title>
   <!-- External CSS: semua halaman dihubungkan ke satu file CSS yang sama -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- Transisi halaman: skrip kecil ini jalan paling awal, sebelum halaman sempat tergambar.
+       Kalau halaman dibuka lewat klik menu atau tombol, layar langsung dibuat hitam biar nggak ada kedipan putih.
+       Setelah itu js/script.js yang membuka tirainya dengan animasi -->
+  <script>
+    try {
+      if (sessionStorage.getItem('transisiMasuk')) {
+        document.documentElement.classList.add('transisi-masuk');
+        // Jaga-jaga: kalau script.js gagal jalan, layar hitamnya dilepas sendiri setelah 3 detik
+        setTimeout(function () { document.documentElement.classList.remove('transisi-masuk'); }, 3000);
+      }
+    } catch (e) { /* sessionStorage diblokir browser: abaikan saja */ }
+  </script>
+  <!-- JavaScript: semua efek interaktif ada di js/script.js. defer = script jalan setelah HTML selesai dimuat -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
